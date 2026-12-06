@@ -25,4 +25,4 @@ CATATAN
 - Foto pilihan pengguna diproses lokal di browser untuk preview/ekspor.
 - Ekspor PNG memakai html2canvas dari CDN; koneksi internet diperlukan saat pustaka pertama kali dimuat.
 
-Tes koneksi otomatis GitHub ke Cloudflare.
+ Tes koneksi otomatis GitHub ke Cloudflare.
