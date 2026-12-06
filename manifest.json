@@ -1,23 +1,16 @@
 {
-  "name": "Report Harian ULTG Malang",
-  "short_name": "Report ULTG",
-  "description": "Aplikasi pembuatan laporan harian ULTG Malang",
-  "start_url": "./",
-  "scope": "./",
-  "display": "standalone",
-  "orientation": "portrait",
-  "background_color": "#080D1A",
-  "theme_color": "#D71920",
   "icons": [
     {
       "src": "icon-192.png",
       "sizes": "192x192",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
     },
     {
-      "src": "icon-512.png",
+      "src": "icon-512-1.webp",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/webp",
+      "purpose": "any"
     }
   ]
 }
