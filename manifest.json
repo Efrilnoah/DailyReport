@@ -1,33 +1,23 @@
 
 {
   "id": "/",
-  "name": "ULTG MALANG",
-  "short_name": "ULTG MALANG",
-  "description": "Report Harian Pekerjaan ULTG Malang",
+  "name": "ULTG Malang",
+  "short_name": "ULTG Malang",
+  "description": "Logo ULTG Malang",
   "start_url": "/",
-  "scope": "/",
   "display": "standalone",
-  "orientation": "portrait",
-  "background_color": "#06366c",
-  "theme_color": "#06366c",
+  "background_color": "#000000",
+  "theme_color": "#D4A900",
   "icons": [
     {
-      "src": "/ultg-malang-2027-192.png",
+      "src": "/logo-ultg-malang-192.png",
       "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any"
+      "type": "image/png"
     },
     {
-      "src": "/ultg-malang-2027-512.png",
+      "src": "/logo-ultg-malang-512.png",
       "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "/ultg-malang-2027-512.webp",
-      "sizes": "512x512",
-      "type": "image/webp",
-      "purpose": "any"
+      "type": "image/png"
     }
   ]
 }
