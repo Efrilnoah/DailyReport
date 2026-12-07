@@ -1,0 +1,23 @@
+
+{
+  "id": "/",
+  "name": "ULTG Malang",
+  "short_name": "ULTG Malang",
+  "description": "Logo ULTG Malang",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#000000",
+  "theme_color": "#D4A900",
+  "icons": [
+    {
+      "src": "/logo-ultg-malang-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/logo-ultg-malang-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
