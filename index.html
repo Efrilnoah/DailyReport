@@ -780,7 +780,59 @@ $('backgroundUpload').addEventListener('change',e=>{if($('flyerTheme').value==='
 $('blendStrength').addEventListener('input',e=>{if($('flyerTheme').value==='christmas')return;const v=+e.target.value;$('blendValue').textContent=v+'%';$('flyer').querySelector('.top-bg').style.setProperty('--blend-strength',String(v/100));});
 $('resetBackground').onclick=()=>{if(backgroundUrl)URL.revokeObjectURL(backgroundUrl);backgroundUrl=null;$('backgroundUpload').value='';$('blendStrength').value='100';$('blendValue').textContent='100%';const bg=$('flyer').querySelector('.top-bg');bg.style.removeProperty('--hero-bg');bg.style.removeProperty('--blend-strength');};
 $('reset').onclick=()=>{if(backgroundUrl)URL.revokeObjectURL(backgroundUrl);backgroundUrl=null;$('backgroundUpload').value='';$('blendStrength').value='100';$('blendValue').textContent='100%';$('flyer').querySelector('.top-bg').style.removeProperty('--hero-bg');$('flyer').querySelector('.top-bg').style.removeProperty('--blend-strength');photoUrls=Array(6).fill(null);$('photoCount').value='4';$('title').value='';$('line1').value='';$('line2').value='';$('location').value='';$('date').value='';$('officer').value='';$('motto').value='';$('workSummary').value='';makeUploads();render()};
-$('download').onclick=async()=>{if(!window.html2canvas){alert('Pustaka ekspor sedang dimuat. Coba lagi sebentar.');return}const node=$('flyer');const c=await html2canvas(node,{scale:3,useCORS:true,backgroundColor:'#ffffff'});const a=document.createElement('a');a.download='GIAT-Flyer-Maker-V11.png';a.href=c.toDataURL('image/png');a.click()};
+$('download').onclick=async()=>{
+  try{
+    if(!window.html2canvas){
+      alert('Pustaka ekspor sedang dimuat. Coba lagi sebentar.');
+      return;
+    }
+
+    const node=$('flyer');
+
+    await Promise.all(
+      Array.from(node.querySelectorAll('img')).map(img=>{
+        if(img.complete && img.naturalWidth>0) return Promise.resolve();
+
+        return new Promise(resolve=>{
+          img.addEventListener('load',resolve,{once:true});
+          img.addEventListener('error',resolve,{once:true});
+        });
+      })
+    );
+
+    if(document.fonts) await document.fonts.ready;
+
+    const canvas=await html2canvas(node,{
+      scale:3,
+      useCORS:true,
+      allowTaint:false,
+      backgroundColor:'#ffffff',
+      logging:false
+    });
+
+    const blob=await new Promise(resolve=>
+      canvas.toBlob(resolve,'image/png')
+    );
+
+    if(!blob) throw new Error('PNG gagal dibuat');
+
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement('a');
+
+    a.download='GIAT-Flyer.png';
+    a.href=url;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+
+    setTimeout(()=>URL.revokeObjectURL(url),5000);
+
+  }catch(error){
+    console.error(error);
+    alert('Gagal mengunduh flyer: '+error.message);
+  }
+};
+
 let lib=document.createElement('script');lib.src='https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js';document.head.appendChild(lib);
 function applyFlyerTheme(){
   const theme=$('flyerTheme')?.value||'original';
