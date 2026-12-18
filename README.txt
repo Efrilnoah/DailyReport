@@ -1,4 +1,4 @@
-GIAT FLYER MAKER V11
+GIAT FLYER REPORT ULTG MALANG
 ====================
 
 Paket ini berisi aplikasi statis untuk Cloudflare Workers/Pages.
@@ -6,7 +6,7 @@ Paket ini berisi aplikasi statis untuk Cloudflare Workers/Pages.
 FILE
 - index.html : aplikasi utama.
 
-PERBAIKAN V11
+PERBAIKAN V3
 - Background SUTT/Gardu Induk bawaan tetap menggunakan efek blend; kolom upload background dihapus sesuai permintaan.
 - Header memiliki pita merah-putih memanjang yang menyesuaikan jumlah foto yang berhasil dimuat (1–3 dan 4–6 foto).
 - Logo PLN pada header diperbarui menjadi versi vektor; logo Danantara dan PLN Mobile tetap dipertahankan.
